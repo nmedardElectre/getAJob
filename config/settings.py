@@ -54,7 +54,7 @@ class Settings:
     )
 
     score_threshold: int = 70
-    llm_model: str = os.getenv("LLM_MODEL", "gpt-4o-mini")
+    llm_model: str = os.getenv("LLM_MODEL", "gemini-3.5-flash-lite")
     llm_api_key: str = os.getenv("LLM_API_KEY", "")
 
 

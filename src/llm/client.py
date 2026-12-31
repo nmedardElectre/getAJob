@@ -106,7 +106,7 @@ class StructuredLlmClient:
                 response = self.client.models.generate_content(
                     model=self.model,
                     contents=user_prompt,
-                    config=types.GenerateContentConfig(system_instruction=system_prompt, tools=tools),
+                    config=types.GenerateContentConfig(system_instruction=system_prompt, tools=tools, thinking_config= types.ThinkingConfig(thinking_level=types.ThinkingLevel.MEDIUM)),
                 )
                 if not response.text:
                     raise RuntimeError("Réponse vide du modèle LLM.")

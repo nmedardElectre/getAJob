@@ -64,8 +64,6 @@ LLM_API_KEY=votre_cle_api_gemini
 LLM_MODEL=gemini-2.5-flash
 ```
 
-> **Note :** La valeur par défaut de `LLM_MODEL` dans `config/settings.py` est encore `"gpt-4o-mini"`, mais le client actuel ([client.py](src/llm/client.py)) utilise exclusivement le SDK Google Gemini (`google-genai`). Pensez donc à définir explicitement un modèle Gemini dans `.env`.
-
 Préparez les fichiers de profil (non versionnés) :
 
 - `data/profile/cv.md` : votre CV en Markdown.
@@ -94,7 +92,6 @@ pytest
 
 ## Roadmap
 
-- **Séparation des fournisseurs LLM** : utiliser `gpt-4o-mini` (OpenAI) pour le scoring et la rédaction des lettres, et réserver Gemini uniquement à la recherche web afin d'économiser le quota Gemini.
 - **Suivi des candidatures et relances** : exploiter les colonnes déjà présentes dans la table `applications` (`applied_at`, `last_followup_at`, `followup_count`, `next_followup_due`, `draft_followup_path`, `notes`).
 - **Automatisation** : planifier l'exécution quotidienne (tâche planifiée / cron) au lieu du lancement manuel.
 - **Généralisation** : externaliser les éléments codés en dur (ex. signature dans `src/llm/letter_writer.py`, sources de veille dans `config/settings.py`) afin de rendre l'outil réutilisable.
