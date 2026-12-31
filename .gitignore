@@ -1,0 +1,19 @@
+# Environnement virtuel
+venv/
+.venv/
+
+# Données
+data/
+
+# Secrets / configuration locale
+.env
+.env.*
+!.env.example
+
+# Python / caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# IDE
+.vscode/
