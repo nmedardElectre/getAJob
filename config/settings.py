@@ -21,32 +21,32 @@ class Settings:
         RssFeedConfig(
             name="linkedin_rss",
             default_location="Genève",
-            url="http://localhost:8081/makefulltextfeed.php?url=rsshub%3A1200%2Flinkedin%2Fjobs%2Fall%2F2-4%2FIng%C3%A9nieur%2520DevOps%252C%2FgeoId%3D90009886%26f_TPR%3Dr604800&max=200&links=preserve&exc=&submit=Create+Feed",
+            url="http://localhost:8081/makefulltextfeed.php?url=rsshub%3A1200%2Flinkedin%2Fjobs%2Fall%2F2-4%2FIng%C3%A9nieur%2520DevOps%252C%2FgeoId%3D90009886%26f_TPR%3Dr86400&max=200&links=preserve&exc=&submit=Create+Feed",
         ),
         RssFeedConfig(
             name="linkedin_rss",
             default_location="Genève",
-            url="http://localhost:8081/makefulltextfeed.php?url=rsshub%3A1200%2Flinkedin%2Fjobs%2Fall%2F2-4%2FScience%2520des%2520donn%C3%A9es%252C%2FgeoId%3D90009886%26f_TPR%3Dr604800&max=200&links=preserve&exc=&submit=Create+Feed",
+            url="http://localhost:8081/makefulltextfeed.php?url=rsshub%3A1200%2Flinkedin%2Fjobs%2Fall%2F2-4%2FScience%2520des%2520donn%C3%A9es%252C%2FgeoId%3D90009886%26f_TPR%3Dr86400&max=200&links=preserve&exc=&submit=Create+Feed",
         ),
         RssFeedConfig(
             name="linkedin_rss",
             default_location="Genève",
-            url="http://localhost:8081/makefulltextfeed.php?url=rsshub%3A1200%2Flinkedin%2Fjobs%2Fall%2F2-4%2Fdata%2520scientist%252C%2FgeoId%3D90009886%26f_TPR%3Dr604800&max=200&links=preserve&exc=&submit=Create+Feed",
+            url="http://localhost:8081/makefulltextfeed.php?url=rsshub%3A1200%2Flinkedin%2Fjobs%2Fall%2F2-4%2Fdata%2520scientist%252C%2FgeoId%3D90009886%26f_TPR%3Dr86400&max=200&links=preserve&exc=&submit=Create+Feed",
         ),
         RssFeedConfig(
             name="linkedin_rss",
             default_location="Lausanne",
-            url="http://localhost:8081/makefulltextfeed.php?url=rsshub%3A1200%2Flinkedin%2Fjobs%2Fall%2F2-4%2FIng%C3%A9nieur%2520DevOps%252C%2FgeoId%3D90009889%26f_TPR%3Dr604800&max=200&links=preserve&exc=&submit=Create+Feed",
+            url="http://localhost:8081/makefulltextfeed.php?url=rsshub%3A1200%2Flinkedin%2Fjobs%2Fall%2F2-4%2FIng%C3%A9nieur%2520DevOps%252C%2FgeoId%3D90009889%26f_TPR%3Dr86400&max=200&links=preserve&exc=&submit=Create+Feed",
         ),
         RssFeedConfig(
             name="linkedin_rss",
             default_location="Lausanne",
-            url="http://localhost:8081/makefulltextfeed.php?url=rsshub%3A1200%2Flinkedin%2Fjobs%2Fall%2F2-4%2FScience%2520des%2520donn%C3%A9es%252C%2FgeoId%3D90009889%26f_TPR%3Dr604800&max=200&links=preserve&exc=&submit=Create+Feed",
+            url="http://localhost:8081/makefulltextfeed.php?url=rsshub%3A1200%2Flinkedin%2Fjobs%2Fall%2F2-4%2FScience%2520des%2520donn%C3%A9es%252C%2FgeoId%3D90009889%26f_TPR%3Dr86400&max=200&links=preserve&exc=&submit=Create+Feed",
         ),
         RssFeedConfig(
             name="linkedin_rss",
             default_location="Lausanne",
-            url="http://localhost:8081/makefulltextfeed.php?url=rsshub%3A1200%2Flinkedin%2Fjobs%2Fall%2F2-4%2Fdata%2520scientist%252C%2FgeoId%3D90009889%26f_TPR%3Dr604800&max=200&links=preserve&exc=&submit=Create+Feed",
+            url="http://localhost:8081/makefulltextfeed.php?url=rsshub%3A1200%2Flinkedin%2Fjobs%2Fall%2F2-4%2Fdata%2520scientist%252C%2FgeoId%3D90009889%26f_TPR%3Dr86400&max=200&links=preserve&exc=&submit=Create+Feed",
         ),
     )
     json_sources: tuple[JsonApiSourceConfig, ...] = (
@@ -55,7 +55,7 @@ class Settings:
     html_sources: tuple[HtmlPageSourceConfig, ...] = (
         HtmlPageSourceConfig(
             name="jobup",
-            url="https://www.jobup.ch/fr/emplois/?location=gen%C3%A8ve&publication-date=7&term=data%20scientist",
+            url="https://www.jobup.ch/fr/emplois/?location=gen%C3%A8ve&publication-date=1&term=data%20scientist",
             item_selector='[data-cy="serp-item"]',
             title_selector='a[data-cy="job-link"]',
             # Classes CSS générées : on se base sur la structure et le libellé visible
@@ -66,7 +66,7 @@ class Settings:
         ),
         HtmlPageSourceConfig(
             name="jobup",
-            url="https://www.jobup.ch/fr/emplois/?location=lausanne&publication-date=7&term=data%20scientist",
+            url="https://www.jobup.ch/fr/emplois/?location=lausanne&publication-date=1&term=data%20scientist",
             item_selector='[data-cy="serp-item"]',
             title_selector='a[data-cy="job-link"]',
             # Classes CSS générées : on se base sur la structure et le libellé visible
