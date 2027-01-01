@@ -1,5 +1,6 @@
 import feedparser
 import pytest
+from src.collectors.base import RssFeedConfig
 from src.collectors.rss_collector import RssJobCollector
 
 
@@ -47,7 +48,7 @@ def test_rss_collector_parses_rss2_and_strips_html(mock_rss_feeds):
     assert offers[0].title == "Chef de projet Python"
     assert offers[0].url == "https://example.org/jobs/1"
     assert offers[0].company == "TechCorp"
-    assert offers[0].published_at == "Sun, 06 Dec 2026 08:00:00 GMT"
+    assert offers[0].published_at == "2026-12-06T08:00:00+00:00"
     assert offers[0].raw_text == "Pilotage & automatisation. Télétravail partiel."
 
 
@@ -74,7 +75,7 @@ def test_rss_collector_parses_atom_feed(mock_rss_feeds):
     assert offers[0].title == "Product Owner"
     assert offers[0].url == "https://example.org/atom/jobs/42"
     assert offers[0].company == "Studio Alpine"
-    assert offers[0].published_at == "2026-12-05T10:30:00Z"
+    assert offers[0].published_at == "2026-12-05T10:30:00+00:00"
     assert offers[0].raw_text == "Cadrage produit & suivi."
 
 
@@ -107,3 +108,31 @@ def test_rss_collector_skips_incomplete_entries(mock_rss_feeds):
     assert offers[0].title == "Offre valide minimale"
     assert offers[0].url == "https://example.org/jobs/valid"
     assert offers[0].raw_text == ""
+
+
+def test_rss_collector_parses_rsshub_hiring_title_and_feed_config(mock_rss_feeds):
+    rss_url = "http://localhost:8081/feed.xml"
+    rss_xml = """<?xml version="1.0" encoding="UTF-8"?>
+    <rss version="2.0">
+      <channel>
+        <title>LinkedIn Job Listing | Keywords: data scientist</title>
+        <item>
+          <title>Pictet Group is hiring Master&amp;#039;s Thesis - AI &amp;amp; Automation</title>
+          <link>https://ch.linkedin.com/jobs/view/1234</link>
+          <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
+          <description>Description complète.</description>
+        </item>
+      </channel>
+    </rss>
+    """
+    mock_rss_feeds({rss_url: rss_xml})
+    feed = RssFeedConfig(url=rss_url, name="linkedin_rss", default_location="Genève")
+
+    offers = RssJobCollector((feed,)).collect()
+
+    assert len(offers) == 1
+    assert offers[0].source == "linkedin_rss"
+    assert offers[0].title == "Master's Thesis - AI & Automation"
+    assert offers[0].company == "Pictet Group"
+    assert offers[0].location == "Genève"
+    assert offers[0].published_at == "2026-12-16T00:00:00+00:00"

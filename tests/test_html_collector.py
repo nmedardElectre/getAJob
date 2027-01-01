@@ -91,3 +91,51 @@ def test_html_collector_handles_http_errors_and_empty_selectors(mock_http_transp
     assert any("h_404" in rec.message and rec.levelname == "WARNING" for rec in caplog.records)
     assert any("h_timeout" in rec.message and rec.levelname == "WARNING" for rec in caplog.records)
     assert any("h_empty" in rec.message and "Aucun élément trouvé" in rec.message for rec in caplog.records)
+
+
+def test_html_collector_extracts_published_at_from_detail_json_ld(mock_http_transport):
+    list_html = """
+    <html><body>
+      <div class="card">
+        <a class="link" href="/detail/1" title="Data Analyst">Data Analyst</a>
+      </div>
+    </body></html>
+    """
+    detail_html = """
+    <html>
+      <head>
+        <script type="application/ld+json">
+          {
+            "@type": "JobPosting",
+            "title": "Data Analyst",
+            "datePosted": "2026-12-27T02:03:01+01:00",
+            "hiringOrganization": {"@type": "Organization", "name": "Acme SA"}
+          }
+        </script>
+      </head>
+      <body>
+        <div data-cy="vacancy-description">Description détaillée.</div>
+      </body>
+    </html>
+    """
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if "/detail/1" in str(request.url):
+            return httpx.Response(200, text=detail_html)
+        return httpx.Response(200, text=list_html)
+
+    mock_http_transport(handler)
+    source = HtmlPageSourceConfig(
+        name="jobup",
+        url="https://example.org/jobs",
+        item_selector=".card",
+        title_selector="a.link",
+        detail_description_selector='[data-cy="vacancy-description"]',
+    )
+
+    offers = SimpleHtmlJobCollector((source,), detail_delay=0.0).collect()
+
+    assert len(offers) == 1
+    assert offers[0].raw_text == "Description détaillée."
+    assert offers[0].company == "Acme SA"
+    assert offers[0].published_at == "2026-12-27T01:03:01+00:00"

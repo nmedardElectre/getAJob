@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from pathlib import Path
 import os
 from dotenv import load_dotenv
-from src.collectors.base import HtmlPageSourceConfig, JsonApiSourceConfig
+from src.collectors.base import HtmlPageSourceConfig, JsonApiSourceConfig, RssFeedConfig
 
 load_dotenv()
 
@@ -16,15 +16,39 @@ class Settings:
     context_path: Path = BASE_DIR / "data" / "profile" / "context.md"
     samples_dir: Path = BASE_DIR / "data" / "profile" / "letters"
     letters_dir: Path = BASE_DIR / "data" / "letters"
-    rss_feeds: tuple[str, ...] = (
+    rss_feeds: tuple[RssFeedConfig, ...] = (
         # "https://rss.app/feeds/yhDY0egvCwzoMeSR.xml",
-        "http://localhost:8081/makefulltextfeed.php?url=rsshub%3A1200%2Flinkedin%2Fjobs%2Fall%2F2-4%2FIng%C3%A9nieur%2520DevOps%252C%2FgeoId%3D90009886%26f_TPR%3Dr604800&max=200&links=preserve&exc=&submit=Create+Feed",
-        "http://localhost:8081/makefulltextfeed.php?url=rsshub%3A1200%2Flinkedin%2Fjobs%2Fall%2F2-4%2FScience%2520des%2520donn%C3%A9es%252C%2FgeoId%3D90009886%26f_TPR%3Dr604800&max=200&links=preserve&exc=&submit=Create+Feed",
-        "http://localhost:8081/makefulltextfeed.php?url=rsshub%3A1200%2Flinkedin%2Fjobs%2Fall%2F2-4%2Fdata%2520scientist%252C%2FgeoId%3D90009886%26f_TPR%3Dr604800&max=200&links=preserve&exc=&submit=Create+Feed",
-        "http://localhost:8081/makefulltextfeed.php?url=rsshub%3A1200%2Flinkedin%2Fjobs%2Fall%2F2-4%2FIng%C3%A9nieur%2520DevOps%252C%2FgeoId%3D90009889%26f_TPR%3Dr604800&max=200&links=preserve&exc=&submit=Create+Feed",
-        "http://localhost:8081/makefulltextfeed.php?url=rsshub%3A1200%2Flinkedin%2Fjobs%2Fall%2F2-4%2FScience%2520des%2520donn%C3%A9es%252C%2FgeoId%3D90009889%26f_TPR%3Dr604800&max=200&links=preserve&exc=&submit=Create+Feed",
-        "http://localhost:8081/makefulltextfeed.php?url=rsshub%3A1200%2Flinkedin%2Fjobs%2Fall%2F2-4%2Fdata%2520scientist%252C%2FgeoId%3D90009889%26f_TPR%3Dr604800&max=200&links=preserve&exc=&submit=Create+Feed",
-)
+        RssFeedConfig(
+            name="linkedin_rss",
+            default_location="Genève",
+            url="http://localhost:8081/makefulltextfeed.php?url=rsshub%3A1200%2Flinkedin%2Fjobs%2Fall%2F2-4%2FIng%C3%A9nieur%2520DevOps%252C%2FgeoId%3D90009886%26f_TPR%3Dr604800&max=200&links=preserve&exc=&submit=Create+Feed",
+        ),
+        RssFeedConfig(
+            name="linkedin_rss",
+            default_location="Genève",
+            url="http://localhost:8081/makefulltextfeed.php?url=rsshub%3A1200%2Flinkedin%2Fjobs%2Fall%2F2-4%2FScience%2520des%2520donn%C3%A9es%252C%2FgeoId%3D90009886%26f_TPR%3Dr604800&max=200&links=preserve&exc=&submit=Create+Feed",
+        ),
+        RssFeedConfig(
+            name="linkedin_rss",
+            default_location="Genève",
+            url="http://localhost:8081/makefulltextfeed.php?url=rsshub%3A1200%2Flinkedin%2Fjobs%2Fall%2F2-4%2Fdata%2520scientist%252C%2FgeoId%3D90009886%26f_TPR%3Dr604800&max=200&links=preserve&exc=&submit=Create+Feed",
+        ),
+        RssFeedConfig(
+            name="linkedin_rss",
+            default_location="Lausanne",
+            url="http://localhost:8081/makefulltextfeed.php?url=rsshub%3A1200%2Flinkedin%2Fjobs%2Fall%2F2-4%2FIng%C3%A9nieur%2520DevOps%252C%2FgeoId%3D90009889%26f_TPR%3Dr604800&max=200&links=preserve&exc=&submit=Create+Feed",
+        ),
+        RssFeedConfig(
+            name="linkedin_rss",
+            default_location="Lausanne",
+            url="http://localhost:8081/makefulltextfeed.php?url=rsshub%3A1200%2Flinkedin%2Fjobs%2Fall%2F2-4%2FScience%2520des%2520donn%C3%A9es%252C%2FgeoId%3D90009889%26f_TPR%3Dr604800&max=200&links=preserve&exc=&submit=Create+Feed",
+        ),
+        RssFeedConfig(
+            name="linkedin_rss",
+            default_location="Lausanne",
+            url="http://localhost:8081/makefulltextfeed.php?url=rsshub%3A1200%2Flinkedin%2Fjobs%2Fall%2F2-4%2Fdata%2520scientist%252C%2FgeoId%3D90009889%26f_TPR%3Dr604800&max=200&links=preserve&exc=&submit=Create+Feed",
+        ),
+    )
     json_sources: tuple[JsonApiSourceConfig, ...] = (
         
     )

@@ -7,6 +7,13 @@ from src.models import JobOfferInput
 
 
 @dataclass(frozen=True)
+class RssFeedConfig:
+    url: str
+    name: str | None = None
+    default_location: str | None = None
+
+
+@dataclass(frozen=True)
 class JsonApiSourceConfig:
     name: str
     url: str
@@ -29,6 +36,7 @@ class HtmlPageSourceConfig:
     title_selector: str                              # Sélecteur CSS du titre / lien (<a> ou contenant)
     company_selector: str | None = None
     location_selector: str | None = None
+    published_selector: str | None = None
     description_selector: str | None = None
     # Si renseigné : chaque offre est ouverte (son URL) et la description complète
     # est extraite de la page de détail avec ce sélecteur.

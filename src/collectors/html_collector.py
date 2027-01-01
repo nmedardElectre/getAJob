@@ -1,7 +1,9 @@
+from dataclasses import replace
+from datetime import datetime, timezone
+import json
 import logging
 import re
 import time
-from dataclasses import replace
 from bs4 import BeautifulSoup, Tag
 import httpx
 from src.collectors.base import (
@@ -17,6 +19,34 @@ logger = logging.getLogger("job_tracker.html_collector")
 
 def _clean_text(value: str | None) -> str:
     return re.sub(r"\s+", " ", value or "").strip()
+
+
+def _normalize_iso_date(raw: str | None) -> str | None:
+    if not raw:
+        return None
+    cleaned = raw.strip()
+    if not cleaned:
+        return None
+    try:
+        dt = datetime.fromisoformat(cleaned.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc).isoformat()
+    except ValueError:
+        return cleaned
+
+
+def _extract_json_ld_job_posting(soup: BeautifulSoup) -> dict:
+    for script in soup.select('script[type="application/ld+json"]'):
+        try:
+            payload = json.loads(script.string or "")
+        except (TypeError, ValueError):
+            continue
+        candidates = payload if isinstance(payload, list) else [payload]
+        for item in candidates:
+            if isinstance(item, dict) and item.get("@type") == "JobPosting":
+                return item
+    return {}
 
 
 class SimpleHtmlJobCollector(JobCollector):
@@ -77,12 +107,21 @@ class SimpleHtmlJobCollector(JobCollector):
                 try:
                     response = client.get(offer.url)
                     response.raise_for_status()
-                    node = BeautifulSoup(response.text, "html.parser").select_one(
-                        source.detail_description_selector
-                    )
+                    detail_soup = BeautifulSoup(response.text, "html.parser")
+                    updates: dict[str, str | None] = {}
+                    node = detail_soup.select_one(source.detail_description_selector)
                     detail = _clean_text(node.get_text(" ", strip=True)) if node else ""
                     if detail:
-                        offer = replace(offer, raw_text=detail)
+                        updates["raw_text"] = detail
+                    job_posting = _extract_json_ld_job_posting(detail_soup)
+                    if not offer.published_at and job_posting.get("datePosted"):
+                        updates["published_at"] = _normalize_iso_date(str(job_posting["datePosted"]))
+                    if not offer.company and isinstance(job_posting.get("hiringOrganization"), dict):
+                        org_name = _clean_text(str(job_posting["hiringOrganization"].get("name") or ""))
+                        if org_name:
+                            updates["company"] = org_name
+                    if updates:
+                        offer = replace(offer, **updates)
                 except httpx.HTTPError as exc:
                     logger.warning("Détail indisponible pour '%s' (%s) : %s", offer.title, offer.url, exc)
                 enriched.append(offer)
@@ -114,6 +153,7 @@ class SimpleHtmlJobCollector(JobCollector):
 
         company = self._extract_text(card, source.company_selector)
         location = self._extract_text(card, source.location_selector)
+        published_at = _normalize_iso_date(self._extract_text(card, source.published_selector))
         description = self._extract_text(card, source.description_selector) or _clean_text(card.get_text(" ", strip=True))
 
         return JobOfferInput(
@@ -122,6 +162,6 @@ class SimpleHtmlJobCollector(JobCollector):
             title=title,
             company=company,
             location=location,
-            published_at=None,
+            published_at=published_at,
             raw_text=description,
         )
